@@ -8,6 +8,7 @@ import Recognised from "@/components/Recognised";
 import VoicesOfTrust from "@/components/VoicesOfTrust";
 import Certifications from "@/components/Certifications";
 import FAQ from "@/components/FAQ";
+import BlogSection from "@/components/BlogSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -25,6 +26,7 @@ export default function HomePage() {
         <VoicesOfTrust />
         <Certifications />
         <FAQ />
+        <BlogSection />
         <Contact />
       </main>
       <Footer />

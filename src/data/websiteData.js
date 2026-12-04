@@ -2,18 +2,24 @@ const websiteData = {
   experienceYears: 10,
   images: {
     doctorPortrait:
-      // "https://png.pngtree.com/png-clipart/20241231/original/pngtree-doctor-isolated-on-transparent-background-png-image_18455872.png",
       "/images/dr-nikhil-patel.webp",
     patientCare:
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&h=900&q=85",
+      "/images/patient-care.webp",
+    advanceHospital:
+    "/images/advance-hospital.webp",
     hospital:
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&h=1100&q=85",
+    "/images/our-hospital.webp",
+    blogImages: {
+      blogArds: "/blog/understanding-ards.webp",
+      blogVentilator: "/blog/ventilator-care.webp",
+      blogHypertension: "/blog/manage-hypertension.webp",
+    },
   },
-  certificates: [
+  certificates: [  
     {
-      id: "certificate-1",
+      id: "certificate-1", 
       name: "Certificate 1",
-      image: "/certificates/certificate-1.webp",
+      image: "/certificates/certificate-1.webp", 
     },
     {
       id: "certificate-2",

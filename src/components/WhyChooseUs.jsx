@@ -65,9 +65,9 @@ export default function WhyChooseUs() {
           >
             <img
               alt="Doctor in a white coat"
-              className="h-full w-full object-contain object-bottom"
+              className="h-full w-full object-cover object-bottom"
               loading="lazy"
-              src={websiteData.images.doctorPortrait}
+              src={websiteData.images.advanceHospital}
             />
             <span aria-hidden="true" className="image-shimmer" />
           </Reveal>
@@ -78,11 +78,8 @@ export default function WhyChooseUs() {
           >
             <div className="animate-gentle-float rounded-2xl border border-white/80 bg-white/95 px-4 py-3 shadow-lg shadow-slate-900/10 backdrop-blur motion-reduce:animate-none">
               <p className="text-sm font-bold text-slate-900">
-                {websiteData.experienceYears}+ years of experience
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Critical care medicine
-              </p>
+                First NMC Degree Holder 
+              </p> 
             </div>
           </Reveal>
         </div>
