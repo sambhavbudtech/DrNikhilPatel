@@ -54,13 +54,7 @@ export default function Footer() {
               href="tel:+918149959077"
             >
               +91 81499 59077
-            </a>
-            <a
-              className="rounded-sm transition hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
-              href="mailto:it@advancedhospital.co.in"
-            >
-              Email hospital
-            </a>
+            </a> 
           </div>
         </div>
 

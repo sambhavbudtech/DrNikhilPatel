@@ -5,7 +5,8 @@ import Button from "@/components/Button";
 import Reveal from "@/components/Reveal";
 
 const contactEmail = "it@advancedhospital.co.in";
-const contactPhone = "+918149959077";
+const clinicPhone = "+918149959077";
+const hospitalPhone = "+919162100916";
 
 const emptyValues = {
   name: "",
@@ -220,31 +221,112 @@ export default function Contact() {
           <div className="space-y-5">
             <Reveal className="rounded-3xl border border-white bg-white p-5 shadow-sm sm:p-7">
               <h3 className="font-serif text-xl font-bold text-slate-900">
-                Hospital contact details
+                Clinic Contact Details
               </h3>
+
               <div className="mt-5 space-y-5">
+                {/* Clinic Phone */}
                 <a
-                  className="group flex items-start gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                  href={`tel:${contactPhone}`}
+                  className="group flex items-start gap-4 rounded-xl"
+                  href={`tel:${clinicPhone}`}
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand transition-colors group-hover:bg-brand/15">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
                     <ContactIcon name="phone" />
                   </span>
                   <span>
                     <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                      Phone
+                      Clinic Phone
                     </span>
                     <span className="mt-1 block font-semibold text-slate-800">
-                      +91 81499 59077
+                      081499 59077
                     </span>
                   </span>
                 </a>
 
+                {/* Clinic Address */}
                 <a
-                  className="group flex items-start gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  className="group flex items-start gap-4 rounded-xl"
+                  href="https://maps.app.goo.gl/NcLeyAQwyJvBD8MU9"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+                    <ContactIcon name="location" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                      Clinic Address
+                    </span>
+                    <span className="mt-1 block leading-6 font-semibold text-slate-800">
+                      B/331, Pramukh Arcade, nr. Reliance Cross Road, Kudasan,
+                      Gandhinagar, Gujarat 382419
+                    </span>
+                    <span className="mt-2 inline-block text-sm font-semibold text-brand">
+                      View directions →
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </Reveal>
+
+            {/* Hospital Details */}
+            <Reveal
+              className="rounded-3xl border border-white bg-white p-5 shadow-sm sm:p-7"
+              delay={100}
+            >
+              <h3 className="font-serif text-xl font-bold text-slate-900">
+                Hospital Contact Details
+              </h3>
+
+              <div className="mt-5 space-y-5">
+                {/* Hospital Phone */}
+                <a
+                  className="group flex items-start gap-4 rounded-xl"
+                  href={`tel:${hospitalPhone}`}
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+                    <ContactIcon name="phone" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                      Hospital Phone
+                    </span>
+                    <span className="mt-1 block font-semibold text-slate-800">
+                      091621 00916
+                    </span>
+                  </span>
+                </a>
+
+                {/* Hospital Address */}
+                <a
+                  className="group flex items-start gap-4 rounded-xl"
+                  href="https://maps.app.goo.gl/Y1LWmziCSZDebD8T6"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+                    <ContactIcon name="location" />
+                  </span>
+                  <span>
+                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                      Hospital Address
+                    </span>
+                    <span className="mt-1 block leading-6 font-semibold text-slate-800">
+                      Sector 6/D, Plot 1283, opposite Zaverchand Meghani Circle,
+                      Sector 6, Gandhinagar, Gujarat 382006
+                    </span>
+                    <span className="mt-2 inline-block text-sm font-semibold text-brand">
+                      View directions →
+                    </span>
+                  </span>
+                </a>
+
+                {/* Email */}
+                <a
+                  className="group flex items-start gap-4 rounded-xl"
                   href={`mailto:${contactEmail}`}
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand transition-colors group-hover:bg-brand/15">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
                     <ContactIcon name="email" />
                   </span>
                   <span className="min-w-0">
@@ -256,35 +338,12 @@ export default function Contact() {
                     </span>
                   </span>
                 </a>
-
-                <a
-                  className="group flex items-start gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-                  href="https://maps.app.goo.gl/jwGwKE3mkZwRcFaWA"
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand/10 text-brand transition-colors group-hover:bg-brand/15">
-                    <ContactIcon name="location" />
-                  </span>
-                  <span>
-                    <span className="block text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                      Address
-                    </span>
-                    <span className="mt-1 block leading-6 font-semibold text-slate-800">
-                      B/331, Pramukh Arcade, nr. Reliance Cross Road, Kudasan,
-                      Gandhinagar, Gujarat 382419
-                    </span>
-                    <span className="mt-2 inline-block text-sm font-semibold text-brand">
-                      View directions
-                    </span>
-                  </span>
-                </a>
               </div>
             </Reveal>
 
             <Reveal
               as="div"
-              className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
+              className="hidden overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"
               delay={100}
             >
               <iframe
@@ -394,7 +453,7 @@ export default function Contact() {
               </div>
 
               <Button
-                className="mt-6 capitalize w-full sm:w-auto"
+                className="mt-2 capitalize w-full sm:w-auto"
                 type="submit"
               >
                 Submit
