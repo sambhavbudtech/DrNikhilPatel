@@ -78,17 +78,11 @@ export default function Header() {
           className="flex min-w-0 items-center gap-2.5"
           href="#hero"
         >
-          <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full border border-brand/20 bg-brand/10 text-xs font-bold tracking-wide text-brand-dark">
-            NP
-          </span>
-          <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-bold text-slate-900 sm:text-base">
-              Dr. Nikhil Patel
-            </span>
-            <span className="mt-0.5 block text-[10px] font-medium tracking-[0.12em] text-slate-500 uppercase sm:text-[11px]">
-              Critical Care Specialist
-            </span>
-          </span>
+          <img
+            src="/dr-nikhil-patel-logo.webp"
+            alt="Dr. Nikhil Patel - Critical Care Specialist"
+            className="h-20 w-auto max-w-[250px] object-contain"
+          />
         </a>
 
         <div className="hidden items-center gap-4 xl:flex">

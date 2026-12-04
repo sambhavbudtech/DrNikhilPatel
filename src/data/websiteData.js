@@ -3,12 +3,12 @@ const websiteData = {
   images: {
     doctorPortrait:
       "/images/dr-nikhil-patel.webp",
-    patientCare:
-      "/images/patient-care.webp",
+    hospital:
+      "/images/our-hospital.webp",
     advanceHospital:
     "/images/advance-hospital.webp",
-    hospital:
-    "/images/our-hospital.webp",
+    doctorImage:
+    "/images/doctor-image.webp",
     blogImages: {
       blogArds: "/blog/understanding-ards.webp",
       blogVentilator: "/blog/ventilator-care.webp",

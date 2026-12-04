@@ -53,7 +53,7 @@ export default function WhyChooseUs() {
               alt="Caregiver holding a patient's hand"
               className="h-full w-full object-cover"
               loading="lazy"
-              src={websiteData.images.patientCare}
+              src={websiteData.images.advanceHospital}
             />
             <span aria-hidden="true" className="image-shimmer" />
           </Reveal>
@@ -67,7 +67,7 @@ export default function WhyChooseUs() {
               alt="Doctor in a white coat"
               className="h-full w-full object-cover object-bottom"
               loading="lazy"
-              src={websiteData.images.advanceHospital}
+              src={websiteData.images.doctorImage}
             />
             <span aria-hidden="true" className="image-shimmer" />
           </Reveal>
