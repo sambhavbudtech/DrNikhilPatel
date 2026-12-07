@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Button from "@/components/Button";
 import Reveal from "@/components/Reveal";
 
-const contactEmail = "it@advancedhospital.co.in";
+const contactEmail = "info@advancedhospital.co.in";
 const clinicPhone = "+918149959077";
 const hospitalPhone = "+919162100916";
 

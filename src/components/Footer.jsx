@@ -1,3 +1,4 @@
+
 import Reveal from "@/components/Reveal";
 
 const footerLinks = [
@@ -11,11 +12,13 @@ const footerLinks = [
 export default function Footer() {
   return (
     <footer
-      className="border-t border-white/10 bg-slate-950 py-2 text-white sm:py-2"
+      className="border-t border-slate-200 bg-white py-4 text-slate-800"
       id="footer"
     >
       <div className="site-container">
-        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+
+          {/* Logo */}
           <Reveal className="max-w-md">
             <a
               aria-label="Dr. Nikhil Patel, home"
@@ -25,17 +28,18 @@ export default function Footer() {
               <img
                 src="/dr-nikhil-patel-logo.webp"
                 alt="Dr. Nikhil Patel - Critical Care Specialist"
-                className="h-20 w-auto max-w-none object-contain brightness-0 invert"
+                className="h-20 w-auto max-w-none object-contain"
               />
             </a>
           </Reveal>
 
+          {/* Footer Navigation */}
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-200">
+            <ul className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
               {footerLinks.map(([label, id]) => (
                 <li key={id}>
                   <a
-                    className="rounded-sm transition hover:text-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                    className="rounded-sm transition-colors hover:text-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
                     href={`#${id}`}
                   >
                     {label}
@@ -45,12 +49,13 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
+          {/* Phone */}
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             <a
-              className="group inline-flex items-center gap-3 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+              className="group inline-flex items-center gap-3 rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
               href="tel:+918149959077"
             >
-              <span className="grid h-9 w-9 place-items-center rounded-full text-emerald-400 transition-colors group-hover:text-emerald-300">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-50 text-emerald-600 transition-colors group-hover:bg-emerald-100">
                 <svg
                   aria-hidden="true"
                   className="h-5 w-5"
@@ -67,13 +72,13 @@ export default function Footer() {
                 </svg>
               </span>
 
-              <span className="font-semibold tracking-wide text-slate-200 transition-colors group-hover:text-emerald-300">
+              <span className="font-semibold tracking-wide text-slate-700 transition-colors group-hover:text-emerald-600">
                 +91 81499 59077
               </span>
             </a>
           </div>
-        </div>
 
+        </div>
       </div>
     </footer>
   );
