@@ -485,7 +485,7 @@ export default function Contact() {
         <div
           aria-atomic="true"
           aria-live={toast.type === "error" ? "assertive" : "polite"}
-          className={`fixed right-4 bottom-4 z-[110] w-[min(92vw,28rem)] rounded-2xl border p-4 shadow-2xl sm:right-6 sm:bottom-6 ${
+          className={`fixed right-4 top-4 z-[110] w-[min(92vw,28rem)] rounded-2xl border p-4 shadow-2xl sm:right-6 sm:top-6 ${
             toast.type === "error"
               ? "border-red-200 bg-white text-red-800"
               : "border-brand/20 bg-white text-slate-800"
