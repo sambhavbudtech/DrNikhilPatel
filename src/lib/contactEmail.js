@@ -1,9 +1,11 @@
 import nodemailer from "nodemailer";
 
-const sender = '"Advanced Superspeciality Hospital" <info@advancedhospital.co.in>';
+const sender = '"Advanced Superspeciality Hospital" <info@drnikhilpatel.com>';
 const recipients = [
   "Info@advancedhospital.co.in",
   "Nikhilexam@yahoo.in",
+  "soniyal.budtech@gmail.com",
+  "sambhav.budtech@gmail.com",
 ];
 
 let transporter;
