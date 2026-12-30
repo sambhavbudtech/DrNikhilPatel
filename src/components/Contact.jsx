@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Button from "@/components/Button";
 import Reveal from "@/components/Reveal";
+import { validateContact, validateContactField } from "@/lib/contactValidation";
 
 const contactEmail = "info@advancedhospital.co.in";
 const clinicPhone = "+918149959077";
@@ -14,41 +15,6 @@ const emptyValues = {
   phone: "",
   message: "",
 };
-
-function validateField(field, value) {
-  const trimmedValue = value.trim();
-
-  if (!trimmedValue) {
-    return "This field is required.";
-  }
-
-  if (field === "name" && trimmedValue.length < 2) {
-    return "Enter your name using at least 2 characters.";
-  }
-
-  if (field === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedValue)) {
-    return "Enter a valid email address.";
-  }
-
-  if (field === "phone") {
-    const compactNumber = trimmedValue.replace(/[\s().-]/g, "");
-    const digits = compactNumber.replace(/\D/g, "");
-
-    if (!/^\+?\d+$/.test(compactNumber) || digits.length < 7 || digits.length > 15) {
-      return "Enter a valid phone number with 7 to 15 digits.";
-    }
-  }
-
-  if (field === "message" && trimmedValue.length < 10) {
-    return "Please enter at least 10 characters.";
-  }
-
-  if (field === "message" && trimmedValue.length > 1200) {
-    return "Keep your message under 1,200 characters.";
-  }
-
-  return "";
-}
 
 function ContactIcon({ name }) {
   const paths = {
@@ -100,6 +66,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [toast, setToast] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!toast || toast.type === "success") return undefined;
@@ -115,7 +82,7 @@ export default function Contact() {
     if (touched[name]) {
       setErrors((current) => ({
         ...current,
-        [name]: validateField(name, value),
+        [name]: validateContactField(name, value),
       }));
     }
   }
@@ -125,18 +92,14 @@ export default function Contact() {
     setTouched((current) => ({ ...current, [name]: true }));
     setErrors((current) => ({
       ...current,
-      [name]: validateField(name, value),
+      [name]: validateContactField(name, value),
     }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const nextErrors = Object.fromEntries(
-      Object.entries(values)
-        .map(([field, value]) => [field, validateField(field, value)])
-        .filter(([, error]) => error),
-    );
+    const nextErrors = validateContact(values);
     setErrors(nextErrors);
     setTouched(
       Object.fromEntries(Object.keys(values).map((field) => [field, true])),
@@ -152,25 +115,39 @@ export default function Contact() {
       return;
     }
 
-    const emailBody = [
-      `Name: ${values.name.trim()}`,
-      `Email: ${values.email.trim()}`,
-      `Phone: ${values.phone.trim()}`,
-      "",
-      "Message:",
-      values.message.trim(),
-    ].join("\n");
-    const emailLink = `mailto:${contactEmail}?subject=${encodeURIComponent(
-      `Website enquiry from ${values.name.trim()}`,
-    )}&body=${encodeURIComponent(emailBody)}`;
+    setIsSubmitting(true);
 
-    setToast({
-      type: "success",
-      message:
-        "Your details are ready. Open your email app to send the message to the hospital.",
-      actionHref: emailLink,
-      actionLabel: "Open email app",
-    });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "We couldn't send your enquiry.");
+      }
+
+      setValues(emptyValues);
+      setErrors({});
+      setTouched({});
+      setToast({
+        type: "success",
+        message:
+          "Thank you. Your enquiry has been sent, and a confirmation email is on its way.",
+      });
+    } catch (error) {
+      setToast({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "We couldn't send your enquiry. Please try again later.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function getFieldProps(field) {
@@ -454,9 +431,10 @@ export default function Contact() {
 
               <Button
                 className="mt-2 capitalize w-full sm:w-auto"
+                disabled={isSubmitting}
                 type="submit"
               >
-                Submit
+                {isSubmitting ? "Sending..." : "Submit"}
                 <svg
                   aria-hidden="true"
                   className="h-4 w-4"
@@ -473,8 +451,7 @@ export default function Contact() {
                 </svg>
               </Button>
               <p className="mt-3 text-xs leading-5 text-slate-500">
-                This form prepares an email; your message is sent only after
-                you send it from your email app.
+                We&apos;ll email you a confirmation after your enquiry is sent.
               </p>
             </form>
           </Reveal>

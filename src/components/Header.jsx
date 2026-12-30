@@ -16,7 +16,7 @@ function AppointmentLink({ className = "capitalize", onClick }) {
   return (
     <Button
       className={className}
-      href="#contact"
+      href="/#contact"
       onClick={onClick}
     >
       Book appointment
@@ -89,7 +89,7 @@ export default function Header() {
           {navigation.map(([label, target]) => (
             <a
               className="whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-slate-600 transition duration-200 hover:bg-brand/10 hover:text-brand active:scale-95 active:bg-brand/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-              href={`#${target}`}
+              href={`/#${target}`}
               key={target}
             >
               {label}
